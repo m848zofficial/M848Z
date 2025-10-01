@@ -1,0 +1,224 @@
+import React, { useEffect, useState } from 'react';
+
+// IMPORTANT: To avoid bundler resolution issues, place your logo file in your project's
+// public/ folder and rename it to remove spaces/special characters.
+// Example: public/m848z-logo.png
+// Then this component will reference it at the absolute path: /m848z-logo.png
+
+// If you prefer to import the image as a module (inside src/), rename the file to
+// m848z-logo.png (no spaces) and adjust the import accordingly. But the public approach
+// avoids build-time module resolution problems caused by spaces/special characters.
+
+export default function M848ZLanding({
+  pumpFunLink = '#PUMP_FUN_LINK_REPLACE',
+  discordLink = 'https://discord.gg/tfQUqT52',
+  xLink = '#X_POST_LINK_REPLACE',
+  magicEdenLink = '#MAGIC_EDEN_LINK_REPLACE',
+  // Logo URL defaults to public/m848z-logo.png
+  logoUrl = '/m848z-logo.png',
+}) {
+  const target = new Date('2025-10-01T17:00:00Z').getTime();
+  const [now, setNow] = useState(Date.now());
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  const diff = Math.max(0, target - now);
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  // small inline SVG fallback if the logo fails to load
+  const InlineLogo = () => (
+    <svg width="140" height="140" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="M848Z logo fallback">
+      <g transform="translate(50,50)">
+        <circle r="36" fill="#0b0b0b" stroke="#00D1FF" strokeWidth="2" />
+        {[...Array(8)].map((_, i) => {
+          const angle = (i / 8) * Math.PI * 2;
+          const x = Math.cos(angle) * 36;
+          const y = Math.sin(angle) * 36;
+          return <rect key={i} x={x - 6} y={y - 6} width={12} height={12} rx="2" transform={`rotate(${(angle * 180) / Math.PI} ${x} ${y})`} fill="#0b0b0b" stroke="#00D1FF" />;
+        })}
+        <text x="0" y="8" fontSize="10" textAnchor="middle" fill="#FFFFFF" fontFamily="sans-serif">M848Z</text>
+      </g>
+    </svg>
+  );
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-white antialiased">
+      <header className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className="w-14 h-14 flex items-center justify-center rounded-2xl bg-white/6 backdrop-blur-md shadow-md overflow-hidden">
+            {!imgError ? (
+              <img
+                src={logoUrl}
+                alt="M848Z Logo"
+                className="object-contain w-full h-full"
+                onError={() => setImgError(true)}
+              />
+            ) : (
+              <InlineLogo />
+            )}
+          </div>
+          <div>
+            <h1 className="text-xl font-semibold tracking-tight">M848Z</h1>
+            <p className="text-xs text-white/60">Engineer the Unknown — Solana token + NFT drops</p>
+          </div>
+        </div>
+
+        <nav className="flex items-center gap-4">
+          <a href={pumpFunLink} className="px-4 py-2 rounded-xl bg-white/6 hover:bg-white/10">Buy on Pump.fun</a>
+          <a href={discordLink} className="px-4 py-2 rounded-xl bg-white/6 hover:bg-white/10">Join Discord</a>
+          <a href={xLink} className="px-4 py-2 rounded-xl border border-white/8 hover:bg-white/6">Follow X</a>
+        </nav>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-6 py-12">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 className="text-5xl font-extrabold leading-tight">Meet <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-[#00D1FF]">$M848Z</span></h2>
+            <p className="mt-4 text-lg text-white/70">Power the M848Z movement — fuel for DIY engineering, garage experiments, and exclusive NFT drops. Join creators, unravel the code.</p>
+
+            <div className="mt-8 flex gap-3">
+              <a href={pumpFunLink} className="rounded-2xl px-6 py-3 font-semibold bg-white text-gray-900 shadow-lg">Buy — 0.0555 SOL for 2M tokens</a>
+              <a href={discordLink} className="rounded-2xl px-6 py-3 font-semibold border border-white/10">Join the Launch</a>
+            </div>
+
+            <div className="mt-8 grid grid-cols-3 gap-4 text-center text-sm">
+              <div className="p-4 bg-white/4 rounded-2xl">
+                <div className="text-xs text-white/60">Supply</div>
+                <div className="font-semibold text-lg">1,000,000,000</div>
+              </div>
+              <div className="p-4 bg-white/4 rounded-2xl">
+                <div className="text-xs text-white/60">Launch Spend</div>
+                <div className="font-semibold text-lg">0.0555 SOL (~$8)</div>
+              </div>
+              <div className="p-4 bg-white/4 rounded-2xl">
+                <div className="text-xs text-white/60">Allocation</div>
+                <div className="font-semibold text-lg">2M founder (0.2%)</div>
+              </div>
+            </div>
+
+            <div className="mt-6 text-xs text-white/60">
+              <strong>SEO Description:</strong> Power the M848Z movement with $M848Z—fuel for DIY engineering, garage experiments, and exclusive NFT drops. Join creators, unravel the code! #DIYEngineering #NFTCreators #SolanaToken
+            </div>
+
+            <div className="mt-6 font-mono bg-white/5 p-4 rounded-lg text-sm">
+              {`text⚙️════════════⚙️\n  ║   M848Z    ║\n  ║ *  *  *    ║\n  ║   GLOW     ║\n  ║ Engineer   ║\n  ║ Unknown    ║\n  ⚙️════════════⚙️`}
+            </div>
+
+          </div>
+
+          <div className="flex items-center justify-center">
+            <div className="w-72 h-72 rounded-3xl bg-gradient-to-br from-gray-800 to-gray-900 p-6 shadow-2xl flex items-center justify-center overflow-hidden">
+              {!imgError ? (
+                <img src={logoUrl} alt="M848Z Logo" className="object-contain w-full h-full" onError={() => setImgError(true)} />
+              ) : (
+                <InlineLogo />
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-12 bg-white/4 p-6 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-6">
+            <div className="p-4 bg-white/6 rounded-2xl text-center">
+              <div className="text-xs text-white/70">LAUNCH COUNTDOWN (WEST)</div>
+              <div className="mt-2 text-2xl font-semibold">{days}d {hours}h {minutes}m {seconds}s</div>
+              <div className="text-xs text-white/60 mt-1">Target: Oct 1, 2025 — 18:00 WEST</div>
+            </div>
+
+            <div>
+              <div className="text-sm text-white/70">Quick Actions</div>
+              <div className="mt-2 flex gap-2">
+                <a href={pumpFunLink} className="px-3 py-2 rounded-lg bg-white text-gray-900 font-medium">Mint / Buy</a>
+                <a href={discordLink} className="px-3 py-2 rounded-lg border border-white/10">Discord Live</a>
+                <a href={xLink} className="px-3 py-2 rounded-lg border border-white/10">Blitz X</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-sm text-white/70">
+            <div className="font-semibold">Tonight • Post-Launch</div>
+            <ul className="list-disc ml-6 mt-2 text-white/60">
+              <li>Burn LP & post hash in #token-updates</li>
+              <li>Airdrop 1,000 $M848Z to first 10 #project-showcase posters</li>
+              <li>Stream build in #workshop-voice</li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="p-6 rounded-2xl bg-white/3">
+            <h3 className="text-lg font-semibold">Tokenomics</h3>
+            <p className="text-sm text-white/70 mt-2">1,000,000,000 total supply</p>
+
+            <div className="mt-4 space-y-3 text-sm text-white/60">
+              <div><strong>50%</strong> Liquidity — burned on migration</div>
+              <div><strong>20%</strong> Community rewards (airdrops)</div>
+              <div><strong>15%</strong> Marketing</div>
+              <div><strong>10%</strong> Team (vested 12 months)</div>
+              <div><strong>5%</strong> Development</div>
+            </div>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white/3">
+            <h3 className="text-lg font-semibold">Allocation — Your 2M</h3>
+            <div className="mt-4 text-sm text-white/60 space-y-2">
+              <div><strong>1M</strong> Airdrops (project-showcase + nft-gallery)</div>
+              <div><strong>500K</strong> Team</div>
+              <div><strong>500K</strong> Hype / seed liquidity</div>
+            </div>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white/3">
+            <h3 className="text-lg font-semibold">Risk & Transparency</h3>
+            <div className="mt-4 text-sm text-white/60 space-y-2">
+              <div>Renounce mint authority — post proof</div>
+              <div>Burn LP on migration — post transaction hash</div>
+              <div>Frame token as community utility — avoid profit promises</div>
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-10 p-6 rounded-2xl bg-gradient-to-r from-[#001021] to-[#061021]">
+          <div className="flex flex-col md:flex-row items-start md:items-center gap-6 justify-between">
+            <div>
+              <h3 className="text-2xl font-semibold">Backup Plan — Magic Eden NFT Drop</h3>
+              <p className="mt-2 text-white/70 text-sm">If $M848Z stalls by Oct 8, release 100 tokenized blueprints on Magic Eden. Price: 0.1 SOL (or discounted in $M848Z). Utility: "M848Z Insider" role + access to #secret-builds.</p>
+
+              <div className="mt-4 flex gap-3">
+                <a href={magicEdenLink} className="px-4 py-2 rounded-2xl bg-white text-gray-900 font-semibold">Magic Eden Launch</a>
+                <button className="px-4 py-2 rounded-2xl border border-white/10">Request 3–5 blueprint concepts</button>
+              </div>
+            </div>
+
+            <div className="text-sm text-white/60 bg-white/5 p-4 rounded-xl font-mono">
+              <div className="font-semibold text-white/80">Cover Image Spec</div>
+              <div className="mt-2">800×800 PNG • Neon Blue (#00D1FF) • Charcoal (#1A1A1A) • Orbitron or Montserrat</div>
+              <div className="mt-2">Fiverr guide: $50–100 • 24hr delivery</div>
+            </div>
+          </div>
+        </section>
+
+        <footer className="mt-12 py-12 text-center text-white/60">
+          <div className="max-w-3xl mx-auto">
+            <p className="text-sm">Power the M848Z movement with $M848Z—fuel for DIY engineering, garage experiments, and exclusive NFT drops. Join creators, unravel the code! #DIYEngineering #NFTCreators #SolanaToken</p>
+
+            <div className="mt-6 flex items-center justify-center gap-4 text-xs">
+              <a href={pumpFunLink} className="px-3 py-2 rounded-lg bg-white/6">Pump.fun</a>
+              <a href={discordLink} className="px-3 py-2 rounded-lg bg-white/6">Discord</a>
+              <a href={xLink} className="px-3 py-2 rounded-lg bg-white/6">X</a>
+            </div>
+
+            <div className="mt-6 text-xs text-white/40">© M848Z — Engineer the Unknown</div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+}
